@@ -1,0 +1,44 @@
+{
+  "name": "howmanytime",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "webpack --config webpack.config.js --mode production",
+    "dev": "webpack serve --config webpack.config.js --mode development",
+    "start": "webpack serve --config webpack.config.js --mode development",
+    "test": "tsc && node --test tests/*.test.mjs && npm run build",
+    "test:rules": "tsc && firebase emulators:exec --project demo-howmanytime --only firestore \"node --test tests/rules/*.test.mjs\" && npm run build",
+    "test:e2e": "start-server-and-test \"webpack serve --config tests/cypress/webpack.config.cjs --mode development --host 127.0.0.1 --port 4173\" http://127.0.0.1:4173 \"cypress run\"",
+    "test:e2e:open": "start-server-and-test \"webpack serve --config tests/cypress/webpack.config.cjs --mode development --host 127.0.0.1 --port 4173\" http://127.0.0.1:4173 \"cypress open\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "autoprefixer": "^10.6.1",
+    "compression-webpack-plugin": "^12.0.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.5",
+    "css-minimizer-webpack-plugin": "^8.0.0",
+    "cypress": "^16.2.0",
+    "dotenv": "^18.0.8",
+    "firebase-tools": "^15.34.0",
+    "html-webpack-plugin": "^5.6.8",
+    "jsdom": "^30.1.3",
+    "mini-css-extract-plugin": "^2.10.2",
+    "postcss": "^8.5.30",
+    "postcss-loader": "^8.2.1",
+    "start-server-and-test": "^3.0.13",
+    "svgo": "^4.1.0",
+    "tailwindcss": "3.4.17",
+    "terser-webpack-plugin": "^5.6.1",
+    "ts-loader": "^9.6.2",
+    "typescript": "5.9.3",
+    "webpack": "^5.112.0",
+    "webpack-cli": "^7.2.3",
+    "webpack-dev-server": "^6.0.0"
+  },
+  "dependencies": {
+    "firebase": "^13.0.0"
+  }
+}

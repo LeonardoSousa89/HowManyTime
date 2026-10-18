@@ -1,0 +1,1 @@
+export default { content: ['./index.html', './src/**/*.ts'], theme: { extend: { colors: { ink: '#182c29', moss: '#344d45', paper: '#f7f8f2', lime: '#d5f46b', muted: '#6d7873' }, fontFamily: { sans: ['"DM Sans"', 'sans-serif'], display: ['"Manrope"', 'sans-serif'] } } }, plugins: [] };

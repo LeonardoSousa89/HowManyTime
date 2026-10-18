@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#193c32" />
+    <meta
+      name="description"
+      content="Dinheiro é tempo. Descubra quantas horas de trabalho uma compra custa com o HowManyTime. Gratuito, sem cadastro e com cálculos transparentes."
+    />
+    <title>HowManyTime | Quanto uma compra custa em horas de trabalho?</title>
+    <meta
+      name="description"
+      content="Converta o preço de uma compra em horas de trabalho. Uma calculadora gratuita de finanças pessoais para educação financeira e compras conscientes."
+    />
+    <meta name="author" content="Leonardo Sousa" />
+    <meta
+      name="robots"
+      content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    />
+    <link rel="icon" href="./dist/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./dist/styles.css" />
+
+    <script>
+      (() => {
+        "use strict";
+
+        const SITE_URL = "https://howmanytime.app";
+        const ROOT = new URL("/", SITE_URL).href;
+
+        const OWNER = {
+          name: "Leonardo Sousa",
+          url: "https://leonardosousa.dev.br/",
+          email: "contato@leonardodousa.dev.br",
+          telephone: "+55-71-99618-7965",
+          sameAs: [
+            "https://www.linkedin.com/in/leonardo-dos-santos-sousa-238651173/",
+            "https://github.com/LeonardoSousa89",
+          ],
+        };
+
+        const SEO = {
+          pt: {
+            language: "pt-BR",
+            ogLocale: "pt_BR",
+            title:
+              "HowManyTime | Quanto uma compra custa em horas de trabalho?",
+            description:
+              "Converta o preço de uma compra em horas de trabalho. Uma calculadora gratuita de finanças pessoais para educação financeira e compras conscientes.",
+            heading: "Finanças pessoais para comprar com mais consciência",
+            body:
+              "Descubra quanto do seu tempo de trabalho uma compra representa. " +
+              "Compare o preço com sua renda líquida e sua jornada para entender " +
+              "o impacto no orçamento pessoal e tomar decisões de consumo mais conscientes.",
+            context:
+              "Uma ferramenta de educação financeira para complementar seu controle " +
+              "financeiro e a organização das contas pessoais. Não substitui serviços " +
+              "de contabilidade ou orientação financeira individual.",
+            ownerLabel: "Desenvolvido por",
+            contactLabel: "Contato",
+            topics: [
+              "finanças pessoais",
+              "educação financeira",
+              "compra consciente",
+              "orçamento pessoal",
+              "controle financeiro",
+              "contabilidade pessoal",
+              "calculadora de horas de trabalho",
+            ],
+          },
+
+          en: {
+            language: "en-US",
+            ogLocale: "en_US",
+            title: "HowManyTime | How Many Work Hours Does a Purchase Cost?",
+            description:
+              "Turn a purchase price into hours of work. A free personal finance calculator for financial literacy, budgeting, and mindful spending.",
+            heading: "Personal finance for more mindful spending",
+            body:
+              "Find out how much working time a purchase represents. Compare its " +
+              "price with your take-home pay and working hours to understand the " +
+              "impact on your personal budget and make more thoughtful buying decisions.",
+            context:
+              "A financial literacy tool to complement budgeting, expense tracking, " +
+              "and personal bookkeeping. It does not replace professional accounting " +
+              "services or personalized financial guidance.",
+            ownerLabel: "Developed by",
+            contactLabel: "Contact",
+            topics: [
+              "personal finance",
+              "financial literacy",
+              "mindful spending",
+              "personal budgeting",
+              "expense tracking",
+              "personal bookkeeping",
+              "work hours calculator",
+            ],
+          },
+
+          es: {
+            language: "es-ES",
+            ogLocale: "es_ES",
+            title: "HowManyTime | ¿Cuántas horas de trabajo cuesta una compra?",
+            description:
+              "Convierte el precio de una compra en horas de trabajo. Calculadora gratuita de finanzas personales para educación financiera y consumo consciente.",
+            heading: "Finanzas personales para comprar con más conciencia",
+            body:
+              "Descubre cuánto tiempo de trabajo representa una compra. Compara " +
+              "su precio con tus ingresos netos y tu jornada para comprender su " +
+              "impacto en tu presupuesto y tomar decisiones de consumo más conscientes.",
+            context:
+              "Una herramienta de educación financiera para complementar el control " +
+              "de gastos y la contabilidad personal. No sustituye los servicios de " +
+              "contabilidad profesional ni el asesoramiento financiero personalizado.",
+            ownerLabel: "Desarrollado por",
+            contactLabel: "Contacto",
+            topics: [
+              "finanzas personales",
+              "educación financiera",
+              "consumo consciente",
+              "presupuesto personal",
+              "control de gastos",
+              "contabilidad personal",
+              "calculadora de horas de trabajo",
+            ],
+          },
+
+          ja: {
+            language: "ja-JP",
+            ogLocale: "ja_JP",
+            title: "HowManyTime | その買い物は何時間分の仕事？",
+            description:
+              "買い物の金額を労働時間に換算。手取り収入と勤務時間から計算できる無料ツールで、家計管理や金融リテラシー、計画的な買い物に役立ちます。",
+            heading: "お金と時間を見直して、納得できる買い物を",
+            body:
+              "その買い物に、何時間分の仕事が必要かを確認しましょう。" +
+              "価格と手取り収入、勤務時間を比較することで、家計への影響を理解し、" +
+              "より計画的な消費につなげられます。",
+            context:
+              "家計簿や支出管理を補助し、金融リテラシーを高めるためのツールです。" +
+              "専門家による会計サービスや個別の金融アドバイスに代わるものではありません。",
+            ownerLabel: "開発者",
+            contactLabel: "お問い合わせ",
+            topics: [
+              "家計管理",
+              "金融教育",
+              "金融リテラシー",
+              "計画的な買い物",
+              "支出管理",
+              "家計簿",
+              "労働時間計算",
+            ],
+          },
+
+          fr: {
+            language: "fr-FR",
+            ogLocale: "fr_FR",
+            title: "HowManyTime | Combien d’heures de travail coûte un achat ?",
+            description:
+              "Convertissez le prix d’un achat en heures de travail. Un calculateur gratuit pour vos finances personnelles, votre budget et une consommation réfléchie.",
+            heading: "Des finances personnelles pour des achats plus réfléchis",
+            body:
+              "Découvrez le temps de travail que représente un achat. Comparez " +
+              "son prix à vos revenus nets et à votre temps de travail pour comprendre " +
+              "son impact sur votre budget et faire des choix de consommation éclairés.",
+            context:
+              "Un outil d’éducation financière pour compléter le suivi des dépenses " +
+              "et la comptabilité personnelle. Il ne remplace pas les services d’un " +
+              "professionnel de la comptabilité ni un conseil financier personnalisé.",
+            ownerLabel: "Développé par",
+            contactLabel: "Contact",
+            topics: [
+              "finances personnelles",
+              "éducation financière",
+              "consommation responsable",
+              "budget personnel",
+              "suivi des dépenses",
+              "comptabilité personnelle",
+              "calculateur d’heures de travail",
+            ],
+          },
+
+          de: {
+            language: "de-DE",
+            ogLocale: "de_DE",
+            title: "HowManyTime | Wie viele Arbeitsstunden kostet ein Kauf?",
+            description:
+              "Rechne einen Kaufpreis in Arbeitsstunden um. Kostenloser Rechner für persönliche Finanzen, finanzielle Bildung, Haushaltsplanung und bewussten Konsum.",
+            heading: "Persönliche Finanzen für bewusstere Kaufentscheidungen",
+            body:
+              "Erfahre, wie viel Arbeitszeit hinter einem Kauf steckt. Vergleiche " +
+              "den Preis mit deinem Nettoeinkommen und deiner Arbeitszeit, um die " +
+              "Auswirkungen auf dein Budget zu verstehen und bewusster einzukaufen.",
+            context:
+              "Ein Werkzeug zur finanziellen Bildung als Ergänzung zu Haushaltsbuch " +
+              "und Ausgabenkontrolle. Es ersetzt weder professionelle Buchhaltung " +
+              "noch eine individuelle Finanzberatung.",
+            ownerLabel: "Entwickelt von",
+            contactLabel: "Kontakt",
+            topics: [
+              "persönliche Finanzen",
+              "finanzielle Bildung",
+              "bewusster Konsum",
+              "Haushaltsplanung",
+              "Ausgabenkontrolle",
+              "private Buchführung",
+              "Arbeitsstundenrechner",
+            ],
+          },
+        };
+
+        function languageUrl(language) {
+          const url = new URL(ROOT);
+          url.searchParams.set("lang", language);
+          return url.href;
+        }
+
+        function meta(attribute, key, content) {
+          let element = document.head.querySelector(
+            `meta[${attribute}="${key}"]`
+          );
+
+          if (!element) {
+            element = document.createElement("meta");
+            element.setAttribute(attribute, key);
+            document.head.append(element);
+          }
+
+          element.setAttribute("content", content);
+        }
+
+        function selectedLanguage() {
+          const selector = document.getElementById("language-select");
+
+          const candidates = [
+            selector?.value,
+            new URL(location.href).searchParams.get("lang"),
+            document.documentElement.lang,
+          ];
+
+          for (const candidate of candidates) {
+            const language = String(candidate || "")
+              .toLowerCase()
+              .split("-")[0];
+
+            if (Object.hasOwn(SEO, language)) return language;
+          }
+
+          return "pt";
+        }
+
+        function updateVisibleContent(copy) {
+          let section = document.getElementById("seo-context");
+
+          if (!section) {
+            const main = document.querySelector("main");
+            if (!main) return;
+
+            section = document.createElement("section");
+            section.id = "seo-context";
+            section.className = "border-t border-ink/10 py-10";
+            section.setAttribute("aria-labelledby", "seo-context-title");
+
+            section.innerHTML = `
+                    <h2
+                      id="seo-context-title"
+                      class="font-display text-2xl font-semibold tracking-tight"
+                    ></h2>
+                    <p
+                      data-seo-body
+                      class="mt-4 max-w-3xl text-sm leading-7 text-muted"
+                    ></p>
+                    <p
+                      data-seo-context
+                      class="mt-3 max-w-3xl text-sm leading-7 text-muted"
+                    ></p>
+                    <p class="mt-5 text-xs leading-6 text-muted">
+                      <span data-seo-owner-label></span>
+                      <a
+                        href="https://leonardosousa.dev.br/"
+                        rel="author"
+                        class="underline underline-offset-4"
+                      >Leonardo Sousa</a>.
+                      <span data-seo-contact-label></span>:
+                      <a
+                        href="mailto:contato@leonardodousa.dev.br"
+                        class="underline underline-offset-4"
+                      >contato@leonardodousa.dev.br</a>
+                      ·
+                      <a
+                        href="tel:+5571996187965"
+                        class="underline underline-offset-4"
+                      >+55 71 99618-7965</a>
+                    </p>
+                  `;
+
+            main.append(section);
+          }
+
+          section.querySelector("#seo-context-title").textContent =
+            copy.heading;
+          section.querySelector("[data-seo-body]").textContent = copy.body;
+          section.querySelector("[data-seo-context]").textContent =
+            copy.context;
+
+          section.querySelector("[data-seo-owner-label]").textContent =
+            copy.ownerLabel + " ";
+
+          section.querySelector("[data-seo-contact-label]").textContent =
+            copy.contactLabel;
+        }
+
+        function applySeo() {
+          const language = selectedLanguage();
+          const copy = SEO[language];
+          const pageUrl = languageUrl(language);
+
+          document.title = copy.title;
+
+          meta("name", "description", copy.description);
+
+          meta("property", "og:type", "website");
+          meta("property", "og:site_name", "HowManyTime");
+          meta("property", "og:title", copy.title);
+          meta("property", "og:description", copy.description);
+          meta("property", "og:url", pageUrl);
+          meta("property", "og:locale", copy.ogLocale);
+
+          meta("name", "twitter:card", "summary");
+          meta("name", "twitter:title", copy.title);
+          meta("name", "twitter:description", copy.description);
+
+          let canonical = document.head.querySelector('link[rel="canonical"]');
+
+          if (!canonical) {
+            canonical = document.createElement("link");
+            canonical.rel = "canonical";
+            document.head.append(canonical);
+          }
+
+          canonical.href = pageUrl;
+
+          document.head
+            .querySelectorAll("link[data-howmanytime-hreflang]")
+            .forEach((element) => element.remove());
+
+          for (const [key, translation] of Object.entries(SEO)) {
+            const alternate = document.createElement("link");
+            alternate.rel = "alternate";
+            alternate.hreflang = translation.language;
+            alternate.href = languageUrl(key);
+            alternate.dataset.howmanytimeHreflang = "";
+            document.head.append(alternate);
+          }
+
+          const fallback = document.createElement("link");
+          fallback.rel = "alternate";
+          fallback.hreflang = "x-default";
+          fallback.href = languageUrl("en");
+          fallback.dataset.howmanytimeHreflang = "";
+          document.head.append(fallback);
+
+          let structuredData = document.getElementById("howmanytime-schema");
+
+          if (!structuredData) {
+            structuredData = document.createElement("script");
+            structuredData.id = "howmanytime-schema";
+            structuredData.type = "application/ld+json";
+            document.head.append(structuredData);
+          }
+
+          structuredData.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Person",
+                "@id": OWNER.url + "#person",
+                name: OWNER.name,
+                url: OWNER.url,
+                email: OWNER.email,
+                telephone: OWNER.telephone,
+                sameAs: OWNER.sameAs,
+              },
+              {
+                "@type": "WebSite",
+                "@id": ROOT + "#website",
+                url: ROOT,
+                name: "HowManyTime",
+                inLanguage: Object.values(SEO).map((item) => item.language),
+                publisher: {
+                  "@id": OWNER.url + "#person",
+                },
+              },
+              {
+                "@type": "WebApplication",
+                "@id": ROOT + "#application",
+                name: "HowManyTime",
+                url: pageUrl,
+                description: copy.description,
+                applicationCategory: "FinanceApplication",
+                operatingSystem: "Any",
+                browserRequirements: "Requires JavaScript",
+                isAccessibleForFree: true,
+                inLanguage: copy.language,
+                keywords: copy.topics.join(", "),
+                offers: {
+                  "@type": "Offer",
+                  price: "0",
+                  priceCurrency: "USD",
+                },
+                creator: {
+                  "@id": OWNER.url + "#person",
+                },
+              },
+              {
+                "@type": "WebPage",
+                "@id": pageUrl + "#webpage",
+                url: pageUrl,
+                name: copy.title,
+                description: copy.description,
+                inLanguage: copy.language,
+                isPartOf: {
+                  "@id": ROOT + "#website",
+                },
+                mainEntity: {
+                  "@id": ROOT + "#application",
+                },
+                about: copy.topics.map((name) => ({
+                  "@type": "Thing",
+                  name,
+                })),
+              },
+            ],
+          });
+
+          updateVisibleContent(copy);
+        }
+
+        document.addEventListener("howmanytime:languagechange", applySeo);
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", applySeo, {
+            once: true,
+          });
+        } else {
+          applySeo();
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#calculator"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-lime focus:p-4"
+      >Ir para a calculadora</a
+    >
+    <header class="border-b border-ink/10 bg-paper">
+      <div
+        class="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-6 sm:px-9"
+      >
+        <a
+          href="#"
+          class="flex items-center gap-2.5 font-display text-xl font-extrabold tracking-[-1px]"
+          aria-label="HowManyTime início"
+          ><svg
+            class="h-8 w-8"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="10" fill="#193c32" />
+            <circle cx="16" cy="16" r="9" stroke="#d5f46b" stroke-width="1.7" />
+            <path
+              d="M16 10v7l4 2"
+              stroke="#d5f46b"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            /></svg
+          >HowManyTime<span class="text-moss"></span
+        ></a>
+        <nav
+          class="flex items-center gap-6 text-xs font-semibold sm:text-sm"
+          aria-label="Principal"
+        >
+          <a href="#method" class="hidden sm:block hover:underline"
+            >Como calculamos</a
+          ><a href="#faq" class="hidden md:block hover:underline"
+            >Dúvidas frequentes</a
+          >
+          <div class="flex items-center gap-2">
+            <label id="language-label" for="language-select" class="sr-only"
+              >Idioma</label
+            ><select
+              id="language-select"
+              class="w-[100px] max-w-[100px] rounded-full border-ink/10 bg-transparent py-1.5 pl-3 pr-6 text-xs font-semibold sm:w-[150px] sm:max-w-[150px]"
+              aria-label="Idioma"
+            ></select>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="mx-auto max-w-[1240px] px-5 sm:px-9">
+      <section
+        class="relative grid items-center gap-6 pb-10 pt-12 lg:grid-cols-[1.45fr_1fr] lg:pb-12 lg:pt-14"
+        aria-labelledby="hero-title"
+      >
+        <div>
+          <div
+            class="mb-5 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.13em]"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-[#78a342]"></span> Menos
+            impulso. Mais consciência.
+          </div>
+          <h1
+            id="hero-title"
+            class="max-w-[720px] font-display text-[42px] font-semibold leading-[1.12] tracking-[-2px] sm:text-[62px] sm:tracking-[-3px]"
+          >
+            O preço está em reais.<br />O custo está em
+            <span class="relative whitespace-nowrap"
+              >tempo.<svg
+                class="absolute -bottom-2 left-0 w-full text-[#b0d853]"
+                viewBox="0 0 220 12"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8Q100 0 216 6"
+                  stroke="currentColor"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                /></svg
+            ></span>
+          </h1>
+          <p class="mt-7 max-w-[490px] text-[15px] leading-7 text-muted">
+            Transforme o valor de uma compra em horas do seu trabalho.<br
+              class="hidden sm:block"
+            />
+            E decida o que realmente vale o seu tempo.
+          </p>
+        </div>
+        <div
+          class="relative hidden min-h-[225px] items-center justify-end lg:flex"
+          aria-hidden="true"
+        >
+          <div
+            class="absolute right-8 h-52 w-52 rounded-full border border-ink/10"
+          ></div>
+          <div
+            class="absolute right-2 h-64 w-64 rounded-full border border-ink/5"
+          ></div>
+          <div
+            class="relative -rotate-6 rounded-2xl border border-ink/10 bg-white px-7 py-6 shadow-[0_16px_45px_-25px_#233e3140]"
+          >
+            <span class="eyebrow text-muted">Uma nova forma de ver</span>
+            <div class="mt-4 flex items-center gap-5">
+              <span class="font-display text-3xl font-semibold tracking-tight"
+                >R$</span
+              ><span class="text-2xl text-muted">↔</span
+              ><svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="20"
+                  stroke="#344d45"
+                  stroke-width="2"
+                />
+                <path
+                  d="M24 12v13l9 5"
+                  stroke="#344d45"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <circle cx="24" cy="24" r="3" fill="#344d45" />
+              </svg>
+            </div>
+          </div>
+          <span
+            class="absolute bottom-5 right-0 rotate-6 rounded-full bg-lime px-4 py-2 text-xs font-semibold shadow-sm"
+            >Seu tempo tem valor ↗</span
+          >
+        </div>
+      </section>
+      <aside
+        class="ad mb-9 min-h-[84px]"
+        aria-label="Espaço publicitário superior"
+        data-ad-placement="leaderboard"
+      >
+        <span class="eyebrow text-[9px]">Publicidade</span
+        ><span class="text-xs">Uma pausa para quem apoia boas decisões.</span>
+      </aside>
+      <section
+        id="calculator"
+        class="scroll-mt-6 pb-12"
+        aria-labelledby="calculator-title"
+      >
+        <div class="mb-5 flex items-center justify-between gap-3">
+          <h2
+            id="calculator-title"
+            class="font-display text-lg font-bold tracking-tight"
+          >
+            Coloque sua próxima compra em perspectiva.
+          </h2>
+          <span class="hidden items-center gap-1.5 text-xs text-muted sm:flex"
+            ><svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+            Cálculo no seu navegador</span
+          >
+        </div>
+        <div class="grid items-start gap-6 lg:grid-cols-[1.12fr_1fr]">
+          <form
+            id="calculator-form"
+            class="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-7"
+            novalidate
+          >
+            <div class="mb-6 flex items-center justify-between">
+              <h3
+                class="flex items-center gap-3 font-display text-base font-bold"
+              >
+                <span class="step">01</span> Seu tempo, seu valor
+              </h3>
+              <button
+                id="reset"
+                type="button"
+                class="text-xs text-muted underline underline-offset-4"
+              >
+                Recomeçar
+              </button>
+            </div>
+            <div class="field">
+              <label for="income">Quanto você recebe líquido por mês?</label>
+              <div class="relative">
+                <span
+                  class="pointer-events-none absolute left-4 top-3.5 text-sm text-muted"
+                  >R$</span
+                ><input
+                  id="income"
+                  name="income"
+                  inputmode="decimal"
+                  class="pl-12 text-lg font-semibold"
+                  aria-describedby="income-hint"
+                  required
+                  placeholder="Ex.: 4000,00"
+                />
+              </div>
+              <p id="income-hint" class="hint">
+                O que chega à sua conta após descontos. Autônomo? Use a média
+                líquida dos últimos meses.
+              </p>
+            </div>
+            <div class="mt-5 grid grid-cols-2 gap-4">
+              <div class="field">
+                <label for="hours">Horas por semana</label
+                ><input
+                  id="hours"
+                  type="number"
+                  min="1"
+                  max="112"
+                  step="0.5"
+                  required
+                  placeholder="Ex.: 40"
+                />
+              </div>
+              <div class="field">
+                <label for="days">Dias por semana</label
+                ><select id="days">
+                  <option value="" selected disabled>Selecione os dias</option>
+                  <option value="3">3 dias</option>
+                  <option value="4">4 dias</option>
+                  <option value="5">5 dias</option>
+                  <option value="6">6 dias</option>
+                  <option value="7">7 dias</option>
+                  <option value="1">1 dia</option>
+                  <option value="2">2 dias</option>
+                </select>
+              </div>
+            </div>
+            <details
+              class="mt-5 rounded-xl border border-ink/10 bg-paper/50 p-4"
+            >
+              <summary
+                class="flex items-center justify-between text-sm font-semibold"
+              >
+                Refinar meu cálculo
+                <span class="text-lg font-normal text-muted" aria-hidden="true"
+                  >＋</span
+                >
+              </summary>
+              <div class="mt-5 space-y-5">
+                <div class="field">
+                  <label for="basis">Base de horas mensais</label
+                  ><select id="basis">
+                    <option value="average">
+                      Média anual · semanas × 52 ÷ 12
+                    </option>
+                    <option value="exact">
+                      Horas do mês · informar manualmente
+                    </option>
+                    <option value="payroll">
+                      Divisor de folha · informar manualmente
+                    </option>
+                  </select>
+                  <p class="hint" id="basis-hint">—</p>
+                </div>
+                <div class="field" id="manual-field" hidden>
+                  <label for="manual-hours">Horas mensais / divisor</label
+                  ><input
+                    id="manual-hours"
+                    type="number"
+                    min="1"
+                    max="744"
+                    step="0.01"
+                    placeholder="Ex.: 200"
+                  />
+                  <p class="hint">
+                    No modo folha, confirme o divisor no contrato ou na norma
+                    coletiva. Não calcula salário bruto, extras ou encargos.
+                  </p>
+                </div>
+                <div class="field">
+                  <label for="work-costs"
+                    >Custos mensais para trabalhar (R$)</label
+                  ><input
+                    id="work-costs"
+                    inputmode="decimal"
+                    placeholder="Opcional · ex.: 0,00"
+                  />
+                  <p class="hint">
+                    Transporte, ferramentas e alimentação adicional. Não repita
+                    descontos já incluídos na renda líquida.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input id="include-commute" type="checkbox" /><label
+                    for="include-commute"
+                    class="font-normal"
+                    >Incluir tempo de deslocamento</label
+                  >
+                </div>
+                <div class="field" id="commute-field" hidden>
+                  <label for="commute">Ida + volta por dia (minutos)</label
+                  ><input
+                    id="commute"
+                    type="number"
+                    min="0"
+                    max="480"
+                    step="1"
+                    placeholder="Ex.: 60"
+                  />
+                  <p class="hint">
+                    Usamos dias/semana × 52 ÷ 12. Para um mês específico, é uma
+                    estimativa de deslocamento.
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input id="use-disposable" type="checkbox" /><label
+                    for="use-disposable"
+                    class="font-normal"
+                    >Calcular apenas com o dinheiro que sobra</label
+                  >
+                </div>
+                <div class="field" id="expenses-field" hidden>
+                  <label for="expenses"
+                    >Outras despesas fixas mensais (R$)</label
+                  ><input
+                    id="expenses"
+                    inputmode="decimal"
+                    placeholder="Opcional · ex.: 1500,00"
+                  />
+                  <p class="hint">
+                    Ex.: aluguel e contas. Não inclua os custos de trabalho
+                    novamente.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <div class="my-6 border-t border-ink/10"></div>
+            <h3
+              class="mb-5 flex items-center gap-3 font-display text-base font-bold"
+            >
+              <span class="step">02</span> O que você está de olho?
+            </h3>
+            <div class="field">
+              <label for="purchase-name"
+                >Nome da compra
+                <span class="font-normal text-muted">(opcional)</span></label
+              ><input
+                id="purchase-name"
+                placeholder="Ex.: aquele tênis novo"
+                maxlength="80"
+              />
+            </div>
+            <div
+              class="mt-4 grid grid-cols-3 rounded-xl bg-[#f0f2eb] p-1"
+              aria-label="Tipo de compra"
+            >
+              <button
+                class="tab"
+                type="button"
+                data-kind="once"
+                aria-pressed="true"
+              >
+                À vista</button
+              ><button
+                class="tab"
+                type="button"
+                data-kind="installments"
+                aria-pressed="false"
+              >
+                Parcelado</button
+              ><button
+                class="tab"
+                type="button"
+                data-kind="monthly"
+                aria-pressed="false"
+              >
+                Mensal
+              </button>
+            </div>
+            <div class="mt-5 grid gap-4" id="price-grid">
+              <div class="field">
+                <label for="price" id="price-label">Preço total</label>
+                <div class="relative">
+                  <span
+                    class="pointer-events-none absolute left-4 top-3.5 text-sm text-muted"
+                    >R$</span
+                  ><input
+                    id="price"
+                    inputmode="decimal"
+                    class="pl-12 text-lg font-semibold"
+                    required
+                    placeholder="Ex.: 350,00"
+                  />
+                </div>
+              </div>
+              <div class="field" id="installments-field" hidden>
+                <label for="installments">Nº de parcelas</label
+                ><input
+                  id="installments"
+                  type="number"
+                  min="1"
+                  max="120"
+                  step="1"
+                  placeholder="Ex.: 10"
+                />
+              </div>
+            </div>
+            <p id="price-hint" class="hint mt-2">
+              Informe o preço final, incluindo frete e taxas.
+            </p>
+            <div class="presets mt-4 flex flex-wrap gap-2">
+              <button class="preset" type="button" data-preset="coffee">
+                ☕ Café · R$ 15</button
+              ><button class="preset" type="button" data-preset="streaming">
+                ▶ Streaming · R$ 40</button
+              ><button class="preset" type="button" data-preset="phone">
+                ↗ Celular · R$ 3.000
+              </button>
+            </div>
+            <div class="mt-6 flex items-center gap-2">
+              <input id="remember" type="checkbox" /><label
+                for="remember"
+                class="text-xs font-normal text-muted"
+                >Lembrar meu perfil apenas neste navegador</label
+              >
+            </div>
+            <button
+              type="submit"
+              class="mt-5 flex w-full items-center justify-center gap-3 rounded-xl bg-ink py-4 text-sm font-semibold text-white transition hover:bg-moss"
+            >
+              Descobrir o custo em tempo <span aria-hidden="true">↗</span>
+            </button>
+            <p
+              id="error"
+              role="alert"
+              class="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800"
+              hidden
+            ></p>
+          </form>
+          <div class="space-y-5 lg:sticky lg:top-6">
+            <section
+              id="result"
+              class="result-card relative overflow-hidden rounded-[24px] p-6 text-white sm:p-8"
+              aria-labelledby="result-heading"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <div class="orbit -right-28 -top-12 h-72 w-72"></div>
+              <div class="orbit -right-20 -top-4 h-56 w-56"></div>
+              <div class="relative">
+                <div class="mb-10 flex items-center justify-between">
+                  <span class="eyebrow text-lime">Seu tempo em perspectiva</span
+                  ><span
+                    class="rounded-full border border-white/20 px-2.5 py-1 text-[9px] uppercase tracking-widest"
+                    id="result-badge"
+                    >—</span
+                  >
+                </div>
+                <h3
+                  id="result-heading"
+                  class="max-w-[85%] break-words text-base font-normal text-white/70"
+                >
+                  —
+                </h3>
+                <p
+                  id="result-time"
+                  class="mt-3 break-words font-display text-[52px] font-medium leading-tight tracking-[-2px] text-lime sm:text-[64px]"
+                >
+                  —
+                </p>
+                <p class="mt-2 text-sm text-white/70">do seu trabalho.</p>
+                <div
+                  class="mt-7 flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4"
+                >
+                  <span class="text-xl text-lime" aria-hidden="true">◷</span>
+                  <p class="text-sm leading-relaxed" id="result-days">—</p>
+                </div>
+                <div
+                  class="mt-7 grid grid-cols-2 gap-4 border-t border-white/15 pt-6"
+                >
+                  <div>
+                    <p class="text-xs text-white/60">Sua hora vale</p>
+                    <p
+                      id="hourly"
+                      class="mt-1 font-display text-xl font-semibold"
+                    >
+                      —
+                    </p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-white/60" id="cost-label">
+                      Valor da compra
+                    </p>
+                    <p
+                      id="total"
+                      class="mt-1 font-display text-xl font-semibold"
+                    >
+                      —
+                    </p>
+                  </div>
+                </div>
+                <div class="mt-6 flex justify-between gap-2 text-xs">
+                  <span id="percent-label" class="text-white/70"
+                    >Da sua renda mensal ajustada</span
+                  ><span id="percent" class="font-semibold text-lime">—</span>
+                </div>
+                <div
+                  class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/15"
+                >
+                  <div
+                    id="income-bar"
+                    class="h-full rounded-full bg-lime transition-all"
+                    style="width: 0%"
+                  ></div>
+                </div>
+                <div
+                  id="annual"
+                  class="mt-5 rounded-xl border border-lime/25 p-4 text-sm leading-6 text-lime"
+                  hidden
+                ></div>
+                <p
+                  id="result-basis"
+                  class="mt-5 text-[11px] leading-5 text-white/55"
+                >
+                  —
+                </p>
+              </div>
+            </section>
+            <button
+              id="share"
+              type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl border border-ink/15 bg-white py-3.5 text-sm font-semibold hover:bg-lime/20"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <rect x="8" y="8" width="12" height="13" rx="2" />
+                <path d="M15 8V3H3v13h5" />
+              </svg>
+              Copiar meu resultado
+            </button>
+            <p
+              id="status"
+              role="status"
+              class="text-center text-xs text-muted"
+            ></p>
+            <div class="rounded-2xl border border-ink/10 p-5">
+              <p class="mb-2 text-sm font-semibold">
+                Dinheiro você recupera. Tempo, não.
+              </p>
+              <p class="text-sm leading-6 text-muted">
+                A ideia não é deixar de comprar. É escolher com mais clareza o
+                que faz sentido para você.
+              </p>
+            </div>
+            <aside
+              class="ad min-h-[125px]"
+              data-ad-placement="rectangle"
+              aria-label="Espaço publicitário complementar"
+            >
+              <span class="eyebrow text-[9px]">Publicidade</span
+              ><span class="text-xs">Espaço para marcas que somam.</span>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section id="method" class="scroll-mt-8 border-t border-ink/10 py-12">
+        <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="eyebrow mb-3 text-muted">Sem caixa-preta</p>
+            <h2
+              class="font-display text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Uma conta simples. Uma nova perspectiva.
+            </h2>
+          </div>
+          <span
+            class="rounded-full bg-[#eaf0dc] px-3 py-1.5 text-xs font-medium"
+            >100% transparente</span
+          >
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          <article class="rounded-2xl border border-ink/10 bg-white p-6">
+            <span class="text-xs font-semibold text-muted">01 / SUA RENDA</span>
+            <h3 class="mb-2 mt-5 font-display text-lg font-bold">
+              O que entra de verdade
+            </h3>
+            <p class="text-sm leading-6 text-muted">
+              Renda líquida menos custos para trabalhar. Se ativar “dinheiro que
+              sobra”, descontamos também as despesas fixas informadas.
+            </p>
+          </article>
+          <article class="rounded-2xl border border-ink/10 bg-white p-6">
+            <span class="text-xs font-semibold text-muted">02 / SUA HORA</span>
+            <h3 class="mb-2 mt-5 font-display text-lg font-bold">
+              Cada hora conta
+            </h3>
+            <p class="text-sm leading-6 text-muted">
+              Dividimos a renda ajustada pelas horas mensais. Na média anual:
+              horas semanais × 52 ÷ 12. Deslocamento é opcional.
+            </p>
+          </article>
+          <article class="rounded-2xl border border-ink/10 bg-[#eaf0dc] p-6">
+            <span class="text-xs font-semibold text-muted"
+              >03 / SUA ESCOLHA</span
+            >
+            <h3 class="mb-2 mt-5 font-display text-lg font-bold">
+              Preço ÷ valor da hora
+            </h3>
+            <p class="text-sm leading-6 text-muted">
+              O resultado é o tempo equivalente de trabalho. Parcelas usam o
+              total contratado; assinaturas mostram também o impacto de 12
+              meses.
+            </p>
+          </article>
+        </div>
+        <details class="mt-5 text-sm">
+          <summary
+            class="font-semibold underline decoration-ink/20 underline-offset-4"
+          >
+            Premissas, limites e referência de RH
+          </summary>
+          <div class="mt-4 max-w-3xl space-y-3 leading-6 text-muted">
+            <p>
+              Esta é uma estimativa de consumo em tempo, não um cálculo de folha
+              ou rescisão. A média de 52 semanas é uma convenção simplificada,
+              sem descontar férias, feriados e afastamentos. Para refletir um
+              mês específico, informe suas horas manualmente.
+            </p>
+            <p>
+              O divisor de folha não é a contagem de horas efetivamente
+              trabalhadas. Pode depender da jornada, do contrato e da norma
+              coletiva. Ao escolher essa base, informe seu divisor e entenda o
+              resultado como uma equivalência financeira.
+            </p>
+            <p>
+              Não estimamos INSS, IRRF, 13º, férias, FGTS ou benefícios. Para
+              renda variável, use a média líquida; para incluir rendimentos
+              anuais, mensalize os valores líquidos e use uma base de horas
+              compatível. Dias equivalentes usam horas semanais ÷ dias semanais.
+              O deslocamento permanece uma média semanal.
+            </p>
+            <p>
+              Valores monetários são representados em centavos. A taxa horária
+              mantém precisão interna; somente a exibição é arredondada. O tempo
+              é arredondado para o próximo minuto. Uma assinatura presume 12
+              cobranças iguais, sem reajuste. No parcelamento, informe o valor
+              final de cada parcela, já com juros e taxas.
+            </p>
+            <a
+              href="https://www.tst.jus.br/-/norma-coletiva-que-mudou-c%C3%A1lculo-de-horas-extras-na-novacap-df-%C3%A9-v%C3%A1lida"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block font-medium text-ink underline"
+              >Referência: TST — divisor de horas e negociação coletiva ↗</a
+            >
+          </div>
+        </details>
+      </section>
+      <aside
+        class="ad min-h-[100px]"
+        data-ad-placement="footer"
+        aria-label="Espaço publicitário inferior"
+      >
+        <span class="eyebrow text-[9px]">Publicidade</span
+        ><span class="text-xs">Sua marca também pode fazer parte.</span>
+      </aside>
+      <section id="faq" class="grid gap-8 py-14 md:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow mb-3 text-muted">Vale saber</p>
+          <h2 class="font-display text-3xl font-semibold tracking-tight">
+            Antes de fazer<br />a próxima compra.
+          </h2>
+        </div>
+        <div class="space-y-1">
+          <details class="border-b border-ink/10 py-4">
+            <summary class="text-sm font-semibold">
+              Meus dados ficam salvos?
+            </summary>
+            <p class="mt-3 text-sm leading-6 text-muted">
+              O cálculo acontece no navegador. O perfil só é salvo localmente se
+              você marcar “Lembrar meu perfil”. Desmarcar essa opção ou usar
+              “Recomeçar” apaga o perfil salvo. O nome e o preço da compra não
+              são armazenados. Este app não envia seus valores a um servidor.
+            </p>
+          </details>
+          <details class="border-b border-ink/10 py-4">
+            <summary class="text-sm font-semibold">
+              Sou freelancer ou PJ. Posso usar?
+            </summary>
+            <p class="mt-3 text-sm leading-6 text-muted">
+              Sim. Informe a renda média após tributos e descontos, considerando
+              um período representativo. Inclua nas horas também atividades não
+              faturadas, como prospecção e administração. Custos já descontados
+              da renda não devem ser informados novamente.
+            </p>
+          </details>
+          <details class="border-b border-ink/10 py-4">
+            <summary class="text-sm font-semibold">
+              Por que não usar sempre 220 horas?
+            </summary>
+            <p class="mt-3 text-sm leading-6 text-muted">
+              Porque divisor salarial e horas efetivas têm finalidades
+              diferentes. O padrão deste app é uma média semanal anualizada. Se
+              preferir uma referência de folha, escolha o modo correspondente e
+              informe o divisor aplicável ao seu caso.
+            </p>
+          </details>
+          <details class="border-b border-ink/10 py-4">
+            <summary class="text-sm font-semibold">
+              E quando a compra é parcelada?
+            </summary>
+            <p class="mt-3 text-sm leading-6 text-muted">
+              Multiplicamos o valor final da parcela pela quantidade de
+              parcelas. Assim você vê o tempo equivalente ao compromisso
+              inteiro, sem esconder seu custo na mensalidade. Não calculamos
+              juros automaticamente.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-ink/10">
+      <div
+        class="mx-auto flex max-w-[1240px] flex-col justify-between gap-5 px-5 py-7 text-xs text-muted sm:flex-row sm:px-9"
+      >
+        <p>
+          <span class="font-semibold text-ink">HowManyTime.</span>
+          <span class="ml-2">Mais consciência a cada escolha.</span>
+        </p>
+        <div class="flex flex-wrap gap-5">
+          <button id="privacy-open" type="button" class="hover:underline">
+            Privacidade</button
+          ><button id="terms-open" type="button" class="hover:underline">
+            Termos de uso</button
+          ><span>© 2026 HowManyTime</span>
+          <nav
+            aria-label="Languages"
+            class="flex flex-wrap gap-4 text-xs text-muted"
+          >
+            <a href="?lang=pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+            <a href="?lang=en" lang="en-US" hreflang="en-US">English</a>
+            <a href="?lang=es" lang="es-ES" hreflang="es-ES">Español</a>
+            <a href="?lang=ja" lang="ja-JP" hreflang="ja-JP">日本語</a>
+            <a href="?lang=fr" lang="fr-FR" hreflang="fr-FR">Français</a>
+            <a href="?lang=de" lang="de-DE" hreflang="de-DE">Deutsch</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+    <dialog
+      id="legal-dialog"
+      class="m-auto max-h-[85vh] w-[calc(100%_-_2rem)] max-w-xl rounded-2xl border border-ink/10 bg-paper p-7 text-ink backdrop:bg-ink/50"
+    >
+      <h2 id="legal-title" class="font-display text-2xl font-bold"></h2>
+      <p
+        id="legal-content"
+        class="mt-4 whitespace-pre-line text-sm leading-7 text-muted"
+      ></p>
+      <form method="dialog">
+        <button class="mt-6 rounded-xl bg-ink px-5 py-3 text-sm text-white">
+          Fechar
+        </button>
+      </form>
+    </dialog>
+    <noscript
+      ><p class="fixed bottom-0 w-full bg-lime p-5 text-center text-ink">
+        Ative o JavaScript para usar a calculadora. Os valores exibidos são um
+        exemplo.
+      </p></noscript
+    >
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
