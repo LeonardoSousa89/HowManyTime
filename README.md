@@ -13,7 +13,6 @@
   HowManyTime
 </h1>
 
-
 **O preço está em reais. O custo está em tempo.**
 
 Aplicação de página única que transforma o preço de uma compra em tempo equivalente de trabalho. A proposta é apoiar decisões de consumo com uma conta transparente, usando renda líquida e uma base de horas explicitamente escolhida.
@@ -554,7 +553,7 @@ Não há tela pública de avaliações nem API de leitura. O proprietário consu
 
 ### Ativação necessária no projeto Firebase
 
-A configuração Web fornecida identifica `howmanytime-9d417`; ela **não concede acesso administrativo** para criar serviços ou publicar regras. Não considere a integração de produção validada antes das etapas abaixo:
+A configuração Web fornecida identifica `SEU_PROJECT_ID`; ela **não concede acesso administrativo** para criar serviços ou publicar regras. Não considere a integração de produção validada antes das etapas abaixo:
 
 1. Crie/ative o Cloud Firestore no projeto correto, em modo de produção (sem permissões públicas de teste).
 2. Em Authentication → Sign-in method, habilite **Anonymous**. Inclua os domínios usados pelo preview, Netlify, Vercel ou GitHub Pages em Authorized domains, conforme a configuração do projeto.
@@ -562,7 +561,7 @@ A configuração Web fornecida identifica `howmanytime-9d417`; ela **não conced
 
 ```bash
 npx firebase login
-npx firebase deploy --only firestore:rules --project howmanytime-9d417
+npx firebase deploy --only firestore:rules --project SEU_PROJECT_ID
 ```
 
 4. Para App Check, registre a aplicação Web com reCAPTCHA Enterprise, cadastre os domínios de hospedagem e preencha `FIREBASE_APP_CHECK_SITE_KEY` com a **site key pública**. Recompile, valide os tokens e habilite enforcement para Firestore no console. Uma variável vazia não ativa App Check. Ativar enforcement sem configurar os clientes bloqueará os envios.
@@ -683,7 +682,7 @@ O tratamento agora distingue:
 
 Mensagens, confirmação e repetição são traduzidas nos seis idiomas. Nenhuma falha grava a flag `sent`; nenhuma mensagem de sucesso é mostrada antes da confirmação do banco.
 
-**Correção administrativa ainda necessária:** abra [Authentication do projeto](https://console.firebase.google.com/project/howmanytime-9d417/authentication/providers), conclua a inicialização do serviço e ative o provedor **Anonymous**. Depois confirme a criação do Firestore, publique as regras entregues e revise App Check conforme as instruções anteriores. Uma API key de aplicativo Web não autoriza executar essas mudanças administrativas. A correção de mensagem/fluxo não substitui configurar o serviço remoto, e o erro não foi contornado abrindo permissões públicas no banco.
+**Correção administrativa ainda necessária:** abra [Authentication do projeto](https://console.firebase.google.com/project/SEU_PROJECT_ID/authentication/providers), conclua a inicialização do serviço e ative o provedor **Anonymous**. Depois confirme a criação do Firestore, publique as regras entregues e revise App Check conforme as instruções anteriores. Uma API key de aplicativo Web não autoriza executar essas mudanças administrativas. A correção de mensagem/fluxo não substitui configurar o serviço remoto, e o erro não foi contornado abrindo permissões públicas no banco.
 
 ### Árvore arquitetural dos testes
 
@@ -762,7 +761,7 @@ As regras antigas exigiam autenticação; as novas permitem **criar**, sem auten
 
 Para ativar esta versão no projeto real:
 
-1. Abra Firestore Database no projeto `howmanytime-9d417` e confirme o banco `(default)`.
+1. Abra Firestore Database no projeto `SEU_PROJECT_ID` e confirme o banco `(default)`.
 2. Em **Rules / Regras**, publique o conteúdo atualizado de `firestore.rules` deste pacote. Publicar o site não publica essas regras.
 3. Recarregue o site, calcule e envie a avaliação. Confira o novo documento na coleção `feedback` pelo console administrativo.
 
