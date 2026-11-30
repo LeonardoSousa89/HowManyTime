@@ -35,14 +35,14 @@ test('rules reject invalid fields, types, size, answers and client timestamps',a
 
 test('the actual Firestore Lite adapter writes random-ID reviews without an Auth account',async()=>{
  const config={projectId:'demo-howmanytime',apiKey:'emulator-public-key',appId:'1:123:web:feedback-tests'};
- globalThis.__FIREBASE_CONFIG__=config;globalThis.__FIREBASE_APP_CHECK_SITE_KEY__='';
+ process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID=config.projectId;process.env.NEXT_PUBLIC_FIREBASE_API_KEY=config.apiKey;process.env.NEXT_PUBLIC_FIREBASE_APP_ID=config.appId;process.env.NEXT_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY='';
  const {initializeApp,deleteApp}=await import('firebase/app');
  const lite=await import('firebase/firestore/lite');
  const app=initializeApp(config,'howmanytime-feedback');
  const db=lite.getFirestore(app);const [host,port]=process.env.FIRESTORE_EMULATOR_HOST.split(':');
  lite.connectFirestoreEmulator(db,host,Number(port));
  try {
-  const {persistFeedback}=await import('../../dist/infrastructure/firestore-operations.js');
+  const {persistFeedback}=await import('../../src/infrastructure/firestore-operations.ts');
   const review={rating:5,experience:'Direct unauthenticated feedback',mobileInterest:'yes',language:'en',locale:'en-US'};
   await persistFeedback(review);await persistFeedback(review);
   await env.withSecurityRulesDisabled(async context=>{

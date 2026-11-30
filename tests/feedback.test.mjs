@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateFeedback } from '../dist/domain/feedback.js';
-import { FeedbackPrompt, FEEDBACK_PROMPT_KEY } from '../dist/application/feedback-prompt.js';
+import { validateFeedback } from '../src/domain/feedback.ts';
+import { FeedbackPrompt, FEEDBACK_PROMPT_KEY } from '../src/application/feedback-prompt.ts';
 
 const valid={rating:5,experience:' Helpful! ',mobileInterest:'yes',language:'en',locale:'en-US'};
 test('feedback validates rating, required answers and size limits without copying financial fields',()=>{
@@ -26,7 +26,7 @@ test('unavailable storage only falls back to once during this visit',()=>{
  assert.equal(gate.claim(),true);assert.equal(gate.claim(),false);
 });
 
-import { feedbackFailure } from '../dist/application/feedback-errors.js';
+import { feedbackFailure } from '../src/application/feedback-errors.ts';
 test('Firebase configuration and permissions never masquerade as internet errors',()=>{
  for(const code of ['auth/configuration-not-found','auth/operation-not-allowed','auth/invalid-api-key'])assert.equal(feedbackFailure({code}),'configuration');
  assert.equal(feedbackFailure(new Error('CONFIGURATION_NOT_FOUND')),'configuration');
