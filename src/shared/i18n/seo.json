@@ -1,0 +1,122 @@
+{
+  "pt": {
+    "language": "pt-BR",
+    "ogLocale": "pt_BR",
+    "title": "HowManyTime | Quanto uma compra custa em horas de trabalho?",
+    "description": "Converta o preço de uma compra em horas de trabalho. Uma calculadora gratuita de finanças pessoais para educação financeira e compras conscientes.",
+    "heading": "Finanças pessoais para comprar com mais consciência",
+    "body": "Descubra quanto do seu tempo de trabalho uma compra representa. Compare o preço com sua renda líquida e sua jornada para entender o impacto no orçamento pessoal e tomar decisões de consumo mais conscientes.",
+    "context": "Uma ferramenta de educação financeira para complementar seu controle financeiro e a organização das contas pessoais. Não substitui serviços de contabilidade ou orientação financeira individual.",
+    "ownerLabel": "Desenvolvido por",
+    "contactLabel": "Contato",
+    "topics": [
+      "finanças pessoais",
+      "educação financeira",
+      "compra consciente",
+      "orçamento pessoal",
+      "controle financeiro",
+      "contabilidade pessoal",
+      "calculadora de horas de trabalho"
+    ]
+  },
+  "en": {
+    "language": "en-US",
+    "ogLocale": "en_US",
+    "title": "HowManyTime | How Many Work Hours Does a Purchase Cost?",
+    "description": "Turn a purchase price into hours of work. A free personal finance calculator for financial literacy, budgeting, and mindful spending.",
+    "heading": "Personal finance for more mindful spending",
+    "body": "Find out how much working time a purchase represents. Compare its price with your take-home pay and working hours to understand the impact on your personal budget and make more thoughtful buying decisions.",
+    "context": "A financial literacy tool to complement budgeting, expense tracking, and personal bookkeeping. It does not replace professional accounting services or personalized financial guidance.",
+    "ownerLabel": "Developed by",
+    "contactLabel": "Contact",
+    "topics": [
+      "personal finance",
+      "financial literacy",
+      "mindful spending",
+      "personal budgeting",
+      "expense tracking",
+      "personal bookkeeping",
+      "work hours calculator"
+    ]
+  },
+  "es": {
+    "language": "es-ES",
+    "ogLocale": "es_ES",
+    "title": "HowManyTime | ¿Cuántas horas de trabajo cuesta una compra?",
+    "description": "Convierte el precio de una compra en horas de trabajo. Calculadora gratuita de finanzas personales para educación financiera y consumo consciente.",
+    "heading": "Finanzas personales para comprar con más conciencia",
+    "body": "Descubre cuánto tiempo de trabajo representa una compra. Compara su precio con tus ingresos netos y tu jornada para comprender su impacto en tu presupuesto y tomar decisiones de consumo más conscientes.",
+    "context": "Una herramienta de educación financiera para complementar el control de gastos y la contabilidad personal. No sustituye los servicios de contabilidad profesional ni el asesoramiento financiero personalizado.",
+    "ownerLabel": "Desarrollado por",
+    "contactLabel": "Contacto",
+    "topics": [
+      "finanzas personales",
+      "educación financiera",
+      "consumo consciente",
+      "presupuesto personal",
+      "control de gastos",
+      "contabilidad personal",
+      "calculadora de horas de trabajo"
+    ]
+  },
+  "ja": {
+    "language": "ja-JP",
+    "ogLocale": "ja_JP",
+    "title": "HowManyTime | その買い物は何時間分の仕事？",
+    "description": "買い物の金額を労働時間に換算。手取り収入と勤務時間から計算できる無料ツールで、家計管理や金融リテラシー、計画的な買い物に役立ちます。",
+    "heading": "お金と時間を見直して、納得できる買い物を",
+    "body": "その買い物に、何時間分の仕事が必要かを確認しましょう。価格と手取り収入、勤務時間を比較することで、家計への影響を理解し、より計画的な消費につなげられます。",
+    "context": "家計簿や支出管理を補助し、金融リテラシーを高めるためのツールです。専門家による会計サービスや個別の金融アドバイスに代わるものではありません。",
+    "ownerLabel": "開発者",
+    "contactLabel": "お問い合わせ",
+    "topics": [
+      "家計管理",
+      "金融教育",
+      "金融リテラシー",
+      "計画的な買い物",
+      "支出管理",
+      "家計簿",
+      "労働時間計算"
+    ]
+  },
+  "fr": {
+    "language": "fr-FR",
+    "ogLocale": "fr_FR",
+    "title": "HowManyTime | Combien d’heures de travail coûte un achat ?",
+    "description": "Convertissez le prix d’un achat en heures de travail. Un calculateur gratuit pour vos finances personnelles, votre budget et une consommation réfléchie.",
+    "heading": "Des finances personnelles pour des achats plus réfléchis",
+    "body": "Découvrez le temps de travail que représente un achat. Comparez son prix à vos revenus nets et à votre temps de travail pour comprendre son impact sur votre budget et faire des choix de consommation éclairés.",
+    "context": "Un outil d’éducation financière pour compléter le suivi des dépenses et la comptabilité personnelle. Il ne remplace pas les services d’un professionnel de la comptabilité ni un conseil financier personnalisé.",
+    "ownerLabel": "Développé par",
+    "contactLabel": "Contact",
+    "topics": [
+      "finances personnelles",
+      "éducation financière",
+      "consommation responsable",
+      "budget personnel",
+      "suivi des dépenses",
+      "comptabilité personnelle",
+      "calculateur d’heures de travail"
+    ]
+  },
+  "de": {
+    "language": "de-DE",
+    "ogLocale": "de_DE",
+    "title": "HowManyTime | Wie viele Arbeitsstunden kostet ein Kauf?",
+    "description": "Rechne einen Kaufpreis in Arbeitsstunden um. Kostenloser Rechner für persönliche Finanzen, finanzielle Bildung, Haushaltsplanung und bewussten Konsum.",
+    "heading": "Persönliche Finanzen für bewusstere Kaufentscheidungen",
+    "body": "Erfahre, wie viel Arbeitszeit hinter einem Kauf steckt. Vergleiche den Preis mit deinem Nettoeinkommen und deiner Arbeitszeit, um die Auswirkungen auf dein Budget zu verstehen und bewusster einzukaufen.",
+    "context": "Ein Werkzeug zur finanziellen Bildung als Ergänzung zu Haushaltsbuch und Ausgabenkontrolle. Es ersetzt weder professionelle Buchhaltung noch eine individuelle Finanzberatung.",
+    "ownerLabel": "Entwickelt von",
+    "contactLabel": "Kontakt",
+    "topics": [
+      "persönliche Finanzen",
+      "finanzielle Bildung",
+      "bewusster Konsum",
+      "Haushaltsplanung",
+      "Ausgabenkontrolle",
+      "private Buchführung",
+      "Arbeitsstundenrechner"
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { currency } from '../dist/ui/format.js';
-import { dictionaries } from '../dist/i18n/index.js';
-import { matchLocale, setLocale } from '../dist/i18n/locale.js';
+import { currency } from '../src/presentation/formatters.ts';
+import { dictionaries } from '../src/shared/i18n/index.ts';
+import { matchLocale, setLocale } from '../src/shared/i18n/locale.ts';
 
 const units = {pt:['BRL','R$'],en:['USD','$'],es:['EUR','€'],ja:['JPY','¥'],fr:['EUR','€'],de:['EUR','€']};
 test('currency selection covers every language without conversion or loss of fractional precision', () => {

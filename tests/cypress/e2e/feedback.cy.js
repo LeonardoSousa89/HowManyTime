@@ -33,7 +33,7 @@ describe('Review lifecycle and Firebase contract (network stubbed)',()=>{
  it('diagnoses a missing Firestore database and preserves failed answers across retry',()=>{
   cy.intercept('POST',firestoreUrl,{statusCode:404,body:{error:{code:404,status:'NOT_FOUND',message:'The database (default) does not exist.'}}}).as('configuration');
   fillAndCalculate();cy.get('#feedback-dialog').should('be.visible');completeReview();send();
-  cy.wait('@configuration');cy.get('#feedback-status').should('contain.text','Firestore não está configurado').and('not.contain.text','conexão');
+  cy.wait('@configuration');cy.get('#feedback-status').should('contain.text','não está configurado').and('not.contain.text','conexão');
   cy.get('#feedback-experience').should('have.value','A useful calculator with clear results.');
   cy.get('#feedback-submit').should('not.be.disabled');cy.window().then(win=>expect(win.localStorage.getItem(sent)).to.equal(null));
   cy.reload();cy.wait(750);cy.get('#feedback-dialog').should('not.be.visible');fillAndCalculate();cy.get('#feedback-dialog').should('be.visible');

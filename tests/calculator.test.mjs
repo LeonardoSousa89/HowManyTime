@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculate, parseMoney } from '../dist/domain/calculator.js';
-import { duration } from '../dist/ui/format.js';
+import { calculate, parseMoney } from '../src/domain/calculator.ts';
+import { duration } from '../src/presentation/formatters.ts';
 const profile={incomeCents:400000,workCostsCents:0,fixedExpensesCents:0,useDisposable:false,hoursPerWeek:40,daysPerWeek:5,commuteMinutesPerDay:0,includeCommute:false,basis:'average',manualMonthlyHours:200};
 const purchase={priceCents:35000,kind:'once',installments:1};
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} != ${expected}`);

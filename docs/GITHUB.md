@@ -1,44 +1,51 @@
-# Publicar o código no GitHub
+# Versionamento e publicação
 
-## 1. Preparar
-
-Extraia o ZIP e abra a pasta `HowManyTime`. O pacote contém código, documentação, testes e build pré-gerado. Não contém `.git`, dependências instaladas, credenciais ou vínculo com a hospedagem da demonstração.
-
-Use Node.js 22+ e npm. Para executar os scripts de build no Windows, use WSL ou configure um shell com suporte ao comando `cp`; o build atual foi verificado em Linux.
+Extraia `howmanytime.zip`, abra a pasta `howmanytime` e use Node.js 22+.
 
 ```bash
-npm ci
+npm install
 npm run check
 npm test
+npm run build
 ```
 
-## 2. Criar um repositório vazio
+Os comandos de desenvolvimento e build utilizam a stack Node.js/TypeScript. Não exigem Python, WSL nem comandos de cópia específicos de um shell. Java 21+ é necessário somente para `npm run test:rules`.
 
-Crie seu repositório no GitHub. Para o fluxo abaixo, não inicialize esse repositório remoto com README ou outros arquivos.
+## Repositório existente
+
+Preserve o histórico e confira o remoto antes de publicar. Exemplo de commit da migração:
+
+```bash
+git add .
+git commit -m "refactor: migrate HowManyTime to Next.js and layered Flux architecture"
+git push origin main
+```
+
+Adapte a branch ao seu fluxo. Não reescreva histórico para aplicar esta refatoração.
+
+## Repositório novo
 
 ```bash
 git init
 git add .
-git commit -m "feat: create multilingual HowManyTime calculator"
+git commit -m "feat: introduce HowManyTime with Next.js and Flux"
 git branch -M main
 git remote add origin https://github.com/SEU_USUARIO/HowManyTime.git
 git push -u origin main
 ```
 
-Substitua a URL pela URL real do seu repositório. Os comandos não são executados automaticamente por este pacote. A branch `main` é uma sugestão para este repositório novo; adapte se você definir outra convenção.
+Os comandos são exemplos; este pacote não executa operações no seu GitHub.
 
-## 3. Conferir
+## Arquivos
 
-O Git deve incluir `src/`, `tests/`, `docs/`, `public/`, `index.html`, `README.md` e os arquivos de configuração/lock. O `.gitignore` exclui dependências, build reproduzível, arquivos de ambiente e arquivos locais do sistema operacional.
+Versione `src/`, `tests/`, `docs/`, `public/`, README e as configurações. Não publique `.env.local`, dependências instaladas, `.next/`, `out/`, capturas de falha ou credenciais administrativas. `.env.example` contém somente nomes e valores vazios de configuração.
 
-O projeto não fornece uma licença de código aberto. Se quiser permitir reutilização pública, escolha e adicione uma licença apropriada ao seu objetivo.
+## Hospedagem
 
-## 4. Hospedar
+- Instalação: `npm install`.
+- Build: `npm run build`.
+- Saída Next.js: `.next/`; use `npm start` no servidor Node.
+- Exportação estática opcional: `npm run build:static`, saída `out/`.
+- Variáveis: `NEXT_PUBLIC_*`, configuradas no painel antes do build.
 
-Configure sua hospedagem estática com:
-
-- Instalação: `npm ci`.
-- Build: `npm run build` em ambiente compatível com os scripts atuais.
-- Diretório publicado: `dist`.
-
-Não é necessário servidor de aplicação, banco ou segredo de API para a calculadora. IDs de anúncios só são necessários se você decidir ativar publicidade real.
+Netlify, Vercel e GitHub Actions são descritos no README. A calculadora não necessita de servidor próprio. O envio voluntário depende da configuração remota e das regras publicadas separadamente. Para GitHub Pages em subdiretório, configure `basePath` antes de compilar. O projeto não inclui licença de código aberto; escolha uma licença se desejar autorizar reutilização pública.
