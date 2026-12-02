@@ -1,0 +1,46 @@
+{
+  "name": "howmanytime",
+  "version": "2.0.0-beta.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.mjs tests/*.test.ts tests/*.test.tsx",
+    "test:rules": "firebase emulators:exec --project demo-howmanytime --only firestore \"node --import tsx --test tests/rules/*.test.mjs\"",
+    "test:e2e": "cross-env NEXT_PUBLIC_FIREBASE_API_KEY=demo-key NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-howmanytime NEXT_PUBLIC_FIREBASE_APP_ID=1:123:web:demo NEXT_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY= start-server-and-test \"next dev --hostname 127.0.0.1 --port 4173\" http://127.0.0.1:4173 \"cypress run\"",
+    "test:e2e:open": "cross-env NEXT_PUBLIC_FIREBASE_API_KEY=demo-key NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-howmanytime NEXT_PUBLIC_FIREBASE_APP_ID=1:123:web:demo NEXT_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY= start-server-and-test \"next dev --hostname 127.0.0.1 --port 4173\" http://127.0.0.1:4173 \"cypress open\"",
+    "build:static": "cross-env NEXT_STATIC_EXPORT=true next build --webpack",
+    "preview": "serve out -l 3000"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.0",
+    "cross-env": "^10.1.0",
+    "cypress": "^16.2.0",
+    "firebase-tools": "^15.34.0",
+    "jsdom": "^30.1.3",
+    "postcss": "^8.5.0",
+    "serve": "^14.2.4",
+    "start-server-and-test": "^3.0.13",
+    "tailwindcss": "3.4.17",
+    "tsx": "^4.20.0",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "firebase": "^13.0.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
