@@ -3,7 +3,7 @@
   HowManyTime
 </h1>
 
-**The price is in reais. The cost is in time.**
+**The price is in money. The cost is in time.**
 
 A financial education application that converts the price of a purchase into equivalent working time. I developed HowManyTime to make the cost of consumption easier to understand: instead of looking only at the price, users can assess how much of their working time that choice represents.
 

@@ -1,20 +1,20 @@
-# Posições opcionais
+# Optional placements
 
-As posições `leaderboard`, `rectangle` e `footer` e seus estilos foram preservados. O array `advertising` em `src/infrastructure/advertising.ts` está vazio. A apresentação é feita pelo componente React `AdSlot`, sem compartilhar entradas financeiras.
+The `leaderboard`, `rectangle`, and `footer` placements and their styles have been preserved. The `advertising` array in `src/infrastructure/advertising.ts` is empty. Presentation is handled by the React `AdSlot` component, without sharing financial inputs.
 
-## Configuração
+## Configuration
 
-Exemplos com identificadores fictícios:
+Examples with dummy identifiers:
 
 ```ts
 export const advertising: readonly AdConfiguration[] = [
-  { provider: 'google', placement: 'leaderboard', client: 'ca-pub-SEU_ID', slot: 'SEU_SLOT' },
-  { provider: 'sponsor', placement: 'footer', title: 'Conheça a marca', url: 'https://example.com' },
+  { provider: 'google', placement: 'leaderboard', client: 'ca-pub-YOUR_ID', slot: 'YOUR_SLOT' },
+  { provider: 'sponsor', placement: 'footer', title: 'Discover the brand', url: 'https://example.com' },
 ];
 ```
 
-O provedor Google exige IDs numéricos válidos e aprovação da conta/domínio. Seu script só é carregado após ação explícita no slot. A decisão fica no estado daquele componente e não representa uma plataforma de gerenciamento de consentimento. Patrocínios aceitam HTTPS e usam `rel="sponsored noopener noreferrer"`.
+The Google provider requires valid numeric IDs and account/domain approval. Its script is loaded only after an explicit action in the slot. The decision is held in that component's state and does not constitute a consent management platform. Sponsorships accept HTTPS and use `rel="sponsored noopener noreferrer"`.
 
-Não inclua código arbitrário no formulário. Para acrescentar um provedor, estenda a união discriminada e implemente sua apresentação no componente apropriado. Configure as políticas e o consentimento exigidos para o público antes de ativar integrações reais. Quando necessário, coloque o conteúdo de `ads.txt` fornecido pelo provedor em `public/ads.txt`, para exportação na raiz.
+Do not include arbitrary code in the form. To add a provider, extend the discriminated union and implement its presentation in the appropriate component. Configure the policies and consent required for the audience before enabling real integrations. When necessary, place the provider-supplied `ads.txt` content in `public/ads.txt` for export at the root.
 
-Os placeholders não simulam anúncios aprovados, impressões ou cliques. Não encaminhe renda, despesas ou nome da compra a provedores externos.
+The placeholders do not simulate approved ads, impressions, or clicks. Do not forward income, expenses, or the purchase name to external providers.
