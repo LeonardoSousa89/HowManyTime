@@ -4,7 +4,7 @@ export const fr = {
   s2: "Notre méthode",
   s3: "Questions fréquentes",
   s4: "Moins d'impulsion. Plus de conscience.",
-  s5: "Le prix est en réals.",
+  s5: "Le prix est en argent.",
   s6: "Le coût est en",
   s7: "temps.",
   s8: "Transformez le prix d'un achat en heures de travail.",
