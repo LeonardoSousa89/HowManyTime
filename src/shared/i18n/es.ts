@@ -4,7 +4,7 @@ export const es = {
   s2: "Cómo calculamos",
   s3: "Preguntas frecuentes",
   s4: "Menos impulso. Más conciencia.",
-  s5: "El precio está en reales.",
+  s5: "El precio está en dinero.",
   s6: "El coste está en",
   s7: "tiempo.",
   s8: "Convierte el precio de una compra en horas de tu trabajo.",
