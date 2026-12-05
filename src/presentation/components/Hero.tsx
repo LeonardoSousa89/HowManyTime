@@ -2,7 +2,7 @@
 import { useApp } from "../hooks/use-app";
 import { type Language } from "../../shared/i18n/locale";
 const currencySymbol = (language: Language) =>
-  ({ pt: "R$", en: "$", es: "€", fr: "€", de: "€", ja: "¥" })[language];
+  ({ pt: "R$", en: "$", es: "€", fr: "€", de: "€", ja: "¥" }[language]);
 export function Hero() {
   const { t, selection } = useApp();
   return (
@@ -21,9 +21,10 @@ export function Hero() {
         >
           {t("s5")}
           <br />
-          {t("s6")}
+          {t("s6").trim()}
+          {selection.language === "ja" ? "" : " "}
           <span className="relative whitespace-nowrap">
-            {t("s7")}
+            {t("s7").trim()}
             <svg
               className="absolute -bottom-2 left-0 w-full text-[#b0d853]"
               viewBox="0 0 220 12"
